@@ -1,0 +1,231 @@
+
+--- Integrating SiMDA & Carry Data with Source Tracking (SiMDA_260919.csv) ---
+--- Tier 1: Loading JPL Bulk Database from local cache ('jpl_bulk_pull.csv') ---
+Successfully loaded 1565671 records from local cache.
+/Users/rebeccagray/Desktop/all_jpl.py:622: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  mithneos_df['jpl_join_key'] = mithneos_df['Asteroid_Name'].apply(advanced_mithneos_parser)
+
+--- Executing Robust Pass 1 & Pass 2 Merge (Retaining Source Overlaps) ---
+/Users/rebeccagray/Desktop/all_jpl.py:627: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  master_df[['simda_join_key', 'simda_dense_key']] = master_df['full_name'].apply(
+
+--- SiMDA Match Logging ---
+Total matching rocks found between Master Dataset and SiMDA: 339 / 1550
+['8 flora', '12 victoria', '18 melpomene', '28 bellona', '31 euphrosyne', '33 polyhymnia', '35 leukothea', '42 isis', '46 hestia', '49 pales', '53 kalypso', '59 elpis', '68 leto', '70 panopaea', '71 niobe', '74 galatea', '75 eurydike', '80 sappho', '83 beatrix', '84 klio', '85 io', '86 semele', '89 julia', '91 aegina', '92 undina', '93 minerva', '94 aurora', '95 arethusa', '98 ianthe', '100 hekate', '102 miriam', '104 klymene', '106 dione', '107 camilla', '109 felicitas', '112 iphigenia', '115 thyra', '117 lomia', '120 lachesis', '124 alkeste', '126 velleda', '127 johanna', '129 antigone', '130 elektra', '134 sophrosyne', '135 hertha', '137 meliboea', '138 tolosa', '139 juewa', '140 siwa', '143 adria', '144 vibilia', '146 lucina', '147 protogeneia', '148 gallia', '150 nuwa', '152 atala', '154 bertha', '156 xanthippe', '159 aemilia', '162 laurentia', '163 erigone', '164 eva', '165 loreley', '168 sibylla', '171 ophelia', '172 baucis', '176 iduna', '177 irma', '179 klytaemnestra', '185 eunike', '187 lamberta', '189 phthia', '194 prokne', '195 eurykleia', '196 philomela', '198 ampella', '200 dynamene', '202 chryseis', '203 pompeja', '204 kallisto', '205 martha', '206 hersilia', '209 dido', '211 isolda', '212 medea', '217 eudora', '221 eos', '223 rosa', '224 oceana', '225 henrietta', '227 philosophia', '230 athamantis', '233 asterope', '238 hypatia', '240 vanadis', '241 germania', '243 ida', '247 eukrate', '253 mathilde', '259 aletheia', '275 sapientia', '276 adelheid', '283 emma', '287 nephthys', '303 josephina', '304 olga', '306 unitas', '313 chaldaea', '322 phaeo', '326 tamara', '328 gudrun', '329 svea', '335 roberta', '336 lacadiera', '337 devosa', '338 budrosa', '346 hermentaria', '347 pariana', '349 dembowska', '350 ornamenta', '354 eleonora', '356 liguria', '357 ninina', '358 apollonia', '360 carlova', '362 havnia', '363 padua', '365 corduba', '366 vincentina', '369 aeria', '372 palma', '373 melusina', '375 ursula', '379 huenna', '381 myrrha', '385 ilmatar', '386 siegena', '387 aquitania', '388 charybdis', '393 lampetia', '404 arsinoe', '405 thia', '407 arachne', '409 aspasia', '410 chloris', '412 elisabetha', '415 palatia', '419 aurelia', '420 bertholda', '423 diotima', '424 gratia', '426 hippo', '431 nephele', '432 pythia', '442 eichsfeldia', '444 gyptis', '445 edna', '449 hamburga', '451 patientia', '454 mathesis', '455 bruchsalia', '464 megaira', '465 alekto', '466 tisiphone', '469 argentina', '471 papagena', '476 hedwig', '481 emita', '485 genua', '488 kreusa', '489 comacina', '490 veritas', '491 carina', '498 tokio', '503 evelyn', '505 cava', '506 marion', '508 princetonia', '511 davida', '514 armida', '516 amherstia', '517 edith', '521 brixia', '535 montague', '536 merapi', '545 messalina', '547 praxedis', '554 peraga', '566 stereoskopia', '568 cheruskia', '569 misa', '582 olympia', '585 bilkis', '591 irmgard', '593 titania', '595 polyxena', '598 octavia', '599 luisa', '602 marianna', '604 tekmessa', '618 elfriede', '623 chimaera', '624 hektor', '626 notburga', '635 vundtia', '654 zelinda', '663 gerlinde', '665 sabine', '667 denise', '674 rachele', '675 ludmilla', '680 genoveva', '683 lanzia', '690 wratislavia', '691 lehigh', '694 ekard', '696 leonora', '702 alauda', '704 interamnia', '705 erminia', '709 fringilla', '712 boliviana', '713 luscinia', '735 marghanna', '739 mandeville', '740 cantabia', '747 winchester', '751 faina', '752 sulamitis', '758 mancunia', '760 massinga', '769 tatjana', '772 tanete', '778 theobalda', '780 armenia', '784 pickeringia', '786 bredichina', '788 hohensteina', '790 pretoria', '791 ani', '804 hispania', '809 lundia', '814 tauris', '849 ara', '895 helio', '909 ulla', '914 palisana', '949 hel', '980 anacostia', '1013 tombecka', '1015 christa', '1089 tama', '1093 freda', '1107 lictoria', '1171 rusthawelia', '1313 berna', '1428 mombasa', '1467 mashona', '1669 dagmar', '1686 desitter', '3169 ostro', '4492 debussy', '5381 sekhmet', '25143 itokawa', '26308 1998sm165', '42355 typhon', '47171 1999tc36', '50000 quaoar', '58534 logos', '65489 ceto', '65803 didymos', '66063 1998ro1', '66391 1999kw4', '66652 borasisi', '88611 2001qt297', '90482 orcus', '101955 bennu', '134340 pluto', '134860 2000oj67', '136108 haumea', '136199 eris', '136617 1994cc', '162173 ryugu', '164121 2003yt1', '276049 2002ce26', '311066 2004dc', '494658 2000ug11', '524366 2001xr254']
+SiMDA Validation: 289 SiMDA catalog keys were outside the local master dataset scope.
+
+--- Running SBDB Orbital Geometry Fetch (Optimized) ---
+  [SBDB Success] 'au2000SV20' (query '2000sv20'): HelioDist=1.68
+  [SBDB Success] 'a001580' (query '1580'): HelioDist=2.19
+  [SBDB Success] 'a003102' (query '3102'): HelioDist=2.15
+  [SBDB Success] 'a000013' (query '13'): HelioDist=2.58
+  [SBDB Success] 'au2000DP107' (query '2000dp107'): HelioDist=1.37
+  [SBDB Success] 'a018106' (query '18106'): HelioDist=2.44
+  [SBDB Success] 'au2013ET' (query '2013et'): HelioDist=1.21
+  [SBDB Success] 'au2000QW7' (query '2000qw7'): HelioDist=1.95
+  [SBDB Success] 'au2000SA10' (query '2000sa10'): HelioDist=1.67
+  [SBDB Success] 'a018916' (query '18916'): HelioDist=3.86
+  [SBDB Success] 'au2000SP43' (query '2000sp43'): HelioDist=0.811
+  [SBDB Success] 'a017274' (query '17274'): HelioDist=2.73
+  [SBDB Success] 'a000264' (query '264'): HelioDist=2.8
+  [SBDB Success] 'au2000OG8' (query '2000og8'): HelioDist=2.66
+  [SBDB Success] 'a003200' (query '3200'): HelioDist=1.27
+  [SBDB Success] 'a018172' (query '18172'): HelioDist=2.43
+  [SBDB Success] 'au2000GK137' (query '2000gk137'): HelioDist=2
+  [SBDB Success] 'a000433' (query '433'): HelioDist=1.46
+  [SBDB Success] 'a002063' (query '2063'): HelioDist=1.08
+  [SBDB Success] 'a000785' (query '785'): HelioDist=2.57
+  [SBDB Success] 'a005261' (query '5261'): HelioDist=1.52
+  [SBDB Success] 'au2000SB8' (query '2000sb8'): HelioDist=2.28
+  [SBDB Success] 'au1998UP1' (query '1998up1'): HelioDist=0.998
+  [SBDB Success] 'au2000PG3' (query '2000pg3'): HelioDist=2.83
+  [SBDB Success] 'a026858' (query '26858'): HelioDist=2.34
+  [SBDB Success] 'a004486' (query '4486'): HelioDist=2.21
+  [SBDB Success] 'a000001' (query '1'): HelioDist=2.77
+  [SBDB Success] 'au1993QP' (query '1993qp'): HelioDist=2.31
+
+--- SBDB Geometry Fetch Summary ---
+  * Successfully Resolved: 28
+  * Skipped (Already Present / No Keys): 1522
+  * No Data Returned: 0
+  * Encountered Errors: 0
+
+--- Update 2: Consolidating Taxonomic Classifications (Bus-DeMeo, Tholen, & Spectral Proxies) ---
+
+--- Update 3: Calculating Bulk Densities (Radar/GM + Porosity Estimation Model) ---
+/Users/rebeccagray/Desktop/all_jpl.py:690: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  master_df['Density_Source'] = sources                 # Method flag isolated here
+Source breakdown: 35 Radar/GM, 105 SiMDA Carry (C_BD), 29 SiMDA Kretlow (BD).
+
+--- Extracting NEOWISE Albedos, Diameters, and Uncertainties ---
+
+--- Running Multi-Source Taxonomic Cascade ---
+SiMDA [T.B] backfilled 139 records.
+SiMDA [T.D] backfilled 3 records.
+SiMDA [C_TAX] backfilled 11 records.
+SiMDA [T.T] backfilled 1 records.
+JPL [spec_B] backfilled 290 records.
+JPL [spec_T] backfilled 20 records.
+Total resolved taxonomic types across pipeline: 464 / 1550
+
+--- Running Direct Query for missing Albedo_Uncertainty (with Backoff) ---
+Filtered down to 972 rows missing Albedo Uncertainty to check.
+Processing target row 1 / 972 (Index 0)...
+  [DATA FOUND] '4 Vesta (A807 FA)' (query '4'): Uncertainty = 0.053
+Processing target row 50 / 972 (Index 83)...
+  [DATA FOUND] 'nan' (query '2002gj103'): Uncertainty = 0.012
+  [DATA FOUND] 'nan' (query '2007bt2'): Uncertainty = 0.002
+  [DATA FOUND] 'nan' (query '2001kp41'): Uncertainty = 0.010
+Processing target row 100 / 972 (Index 158)...
+  [DATA FOUND] 'nan' (query '2008vf'): Uncertainty = 0.066
+  [DATA FOUND] 'nan' (query '2001be10'): Uncertainty = 0.059
+  [DATA FOUND] 'nan' (query '2003uc20'): Uncertainty = 0.006
+  [DATA FOUND] 'nan' (query '2000dp107'): Uncertainty = 0.033
+  [DATA FOUND] 'nan' (query '2000sp43'): Uncertainty = 0.053
+  [DATA FOUND] 'nan' (query '2003mt9'): Uncertainty = 0.109
+  [DATA FOUND] 'nan' (query '2000az93'): Uncertainty = 0.024
+  [DATA FOUND] 'nan' (query '2006ee1'): Uncertainty = 0.007
+  [DATA FOUND] '99942 Apophis (2004 MN4)' (query '99942'): Uncertainty = 0.10
+  [DATA FOUND] 'nan' (query '2005at42'): Uncertainty = 0.047
+  [DATA FOUND] 'nan' (query '2003yk118'): Uncertainty = 0.009
+  [DATA FOUND] 'nan' (query '2006hy51'): Uncertainty = 0.071
+Processing target row 150 / 972 (Index 245)...
+  [DATA FOUND] 'nan' (query '2010pr66'): Uncertainty = 0.012
+  [DATA FOUND] '99942 Apophis (2004 MN4)' (query '99942'): Uncertainty = 0.10
+  [DATA FOUND] 'nan' (query '2002rs28'): Uncertainty = 0.005
+  [DATA FOUND] 'nan' (query '2009uv18'): Uncertainty = 0.098
+  [DATA FOUND] 'nan' (query '2010cf19'): Uncertainty = 0.111
+  [DATA FOUND] 'nan' (query '2002go5'): Uncertainty = 0.077
+  [DATA FOUND] 'nan' (query '2002qe15'): Uncertainty = 0.153
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+  [DATA FOUND] 'nan' (query '2002sy50'): Uncertainty = 0.173
+  [DATA FOUND] 'nan' (query '2006vb14'): Uncertainty = 0.224
+  [DATA FOUND] 'nan' (query '1992bl2'): Uncertainty = 0.049
+  [DATA FOUND] 'nan' (query '2000bd19'): Uncertainty = 0.046
+Processing target row 200 / 972 (Index 334)...
+  [DATA FOUND] '(2008 US4)' (query '2008 US4'): Uncertainty = 0.038
+  [DATA FOUND] 'nan' (query '2006yt13'): Uncertainty = 0.241
+  [DATA FOUND] 'nan' (query '2000xh44'): Uncertainty = 0.174
+  [DATA FOUND] 'nan' (query '1999rq36'): Uncertainty = 0.002
+  [DATA FOUND] 'nan' (query '2008ob9'): Uncertainty = 0.036
+  [DATA FOUND] '279 Thule (A888 UA)' (query '279'): Uncertainty = 0.003
+  [DATA FOUND] '(2016 AZ8)' (query '2016 AZ8'): Uncertainty = 0.091
+  [DATA FOUND] 'nan' (query '1998uo1'): Uncertainty = 0.325
+  [DATA FOUND] 'nan' (query '1998uo1'): Uncertainty = 0.325
+  [DATA FOUND] 'nan' (query '2001vs78'): Uncertainty = 0.031
+Processing target row 250 / 972 (Index 411)...
+  [DATA FOUND] 'nan' (query '2000sp43'): Uncertainty = 0.053
+  [DATA FOUND] 'nan' (query '2005ed318'): Uncertainty = 0.038
+  [DATA FOUND] 'nan' (query '1999lf6'): Uncertainty = 0.030
+  [DATA FOUND] '(2010 GT7)' (query '2010 GT7'): Uncertainty = 0.064
+  [DATA FOUND] '3200 Phaethon (1983 TB)' (query '3200'): Uncertainty = 0.011
+  [DATA FOUND] '512 Taurinensis (A903 MC)' (query '512'): Uncertainty = 0.024
+  [DATA FOUND] 'nan' (query '1998uo1'): Uncertainty = 0.325
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+  [DATA FOUND] 'nan' (query '2010cl19'): Uncertainty = 0.224
+Processing target row 300 / 972 (Index 487)...
+  [DATA FOUND] 'nan' (query '2015bn509'): Uncertainty = 0.044
+  [DATA FOUND] 'nan' (query '2001vs78'): Uncertainty = 0.031
+  [DATA FOUND] 'nan' (query '2000ed104'): Uncertainty = 0.118
+  [DATA FOUND] '(2014 RL12)' (query '2014 RL12'): Uncertainty = 0.034
+Processing target row 350 / 972 (Index 569)...
+  [DATA FOUND] 'nan' (query '2000ej37'): Uncertainty = 0.030
+  [DATA FOUND] 'nan' (query '2011bx18'): Uncertainty = 0.014
+  [DATA FOUND] '3200 Phaethon (1983 TB)' (query '3200'): Uncertainty = 0.011
+  [DATA FOUND] '416 Vaticana (A896 JA)' (query '416'): Uncertainty = 0.007
+  [DATA FOUND] 'nan' (query '2010xy72'): Uncertainty = 0.204
+  [DATA FOUND] 'nan' (query '1998wm'): Uncertainty = 0.050
+  [DATA FOUND] '99942 Apophis (2004 MN4)' (query '99942'): Uncertainty = 0.10
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+Processing target row 400 / 972 (Index 654)...
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+  [DATA FOUND] 'nan' (query '2005ed318'): Uncertainty = 0.038
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+  [DATA FOUND] '3200 Phaethon (1983 TB)' (query '3200'): Uncertainty = 0.011
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+Processing target row 450 / 972 (Index 726)...
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+  [DATA FOUND] 'nan' (query '2005nd7'): Uncertainty = 0.046
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+  [DATA FOUND] '3200 Phaethon (1983 TB)' (query '3200'): Uncertainty = 0.011
+Processing target row 500 / 972 (Index 802)...
+  [DATA FOUND] 'nan' (query '2000ym29'): Uncertainty = 0.005
+  [DATA FOUND] '(2014 UF206)' (query '2014 UF206'): Uncertainty = 0.004
+  [DATA FOUND] '1167 Dubiago (1930 PB)' (query '1167'): Uncertainty = 0.010
+  [DATA FOUND] '(2012 LZ1)' (query '2012 LZ1'): Uncertainty = 0.013
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+  [DATA FOUND] 'nan' (query '2004fh11'): Uncertainty = 0.028
+  [DATA FOUND] '2311 El Leoncito (1974 TA1)' (query '2311'): Uncertainty = 0.005
+Processing target row 550 / 972 (Index 880)...
+  [DATA FOUND] 'nan' (query '2003mj4'): Uncertainty = 0.183
+  [DATA FOUND] 'nan' (query '2004vc'): Uncertainty = 0.008
+  [DATA FOUND] 'nan' (query '2000gk137'): Uncertainty = 0.225
+  [DATA FOUND] 'nan' (query '2008fu6'): Uncertainty = 0.030
+Processing target row 600 / 972 (Index 959)...
+  [DATA FOUND] '(2014 WZ120)' (query '2014 WZ120'): Uncertainty = 0.092
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+  [DATA FOUND] 'nan' (query '2001lf'): Uncertainty = 0.126
+  [DATA FOUND] 'nan' (query '2009bj81'): Uncertainty = 0.048
+  [DATA FOUND] 'nan' (query '2001ka67'): Uncertainty = 0.008
+  [DATA FOUND] 'nan' (query '2004fn18'): Uncertainty = 0.094
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+  [DATA FOUND] 'nan' (query '2004mn4'): Uncertainty = 0.10
+Processing target row 650 / 972 (Index 1024)...
+  [DATA FOUND] 'nan' (query '2009av'): Uncertainty = 0.015
+  [DATA FOUND] '3200 Phaethon (1983 TB)' (query '3200'): Uncertainty = 0.011
+  [DATA FOUND] '523631 (2009 SX1)' (query '523631'): Uncertainty = 0.028
+  [DATA FOUND] '3200 Phaethon (1983 TB)' (query '3200'): Uncertainty = 0.011
+  [DATA FOUND] 'nan' (query '1993uc'): Uncertainty = 0.112
+Processing target row 700 / 972 (Index 1118)...
+  [DATA FOUND] '523631 (2009 SX1)' (query '523631'): Uncertainty = 0.028
+  [DATA FOUND] '3200 Phaethon (1983 TB)' (query '3200'): Uncertainty = 0.011
+  [DATA FOUND] 'nan' (query '2005nz6'): Uncertainty = 0.040
+  [DATA FOUND] 'nan' (query '2002lv'): Uncertainty = 0.150
+  [DATA FOUND] '(2016 PR8)' (query '2016 PR8'): Uncertainty = 0.007
+Processing target row 750 / 972 (Index 1199)...
+  [DATA FOUND] '(2016 LX48)' (query '2016 LX48'): Uncertainty = 0.007
+  [DATA FOUND] 'nan' (query '1950da'): Uncertainty = 0.020
+  [DATA FOUND] 'nan' (query '2003uv11'): Uncertainty = 0.075
+  [DATA FOUND] 'nan' (query '2010xz67'): Uncertainty = 0.101
+  [DATA FOUND] 'nan' (query '1993om7'): Uncertainty = 0.166
+  [DATA FOUND] 'nan' (query '2002lv'): Uncertainty = 0.150
+  [DATA FOUND] 'nan' (query '2014qk434'): Uncertainty = 0.062
+  [DATA FOUND] 'nan' (query '2008ob9'): Uncertainty = 0.036
+  [DATA FOUND] 'nan' (query '1997ae12'): Uncertainty = 0.020
+Processing target row 800 / 972 (Index 1286)...
+  [DATA FOUND] 'nan' (query '2000co101'): Uncertainty = 0.194
+  [DATA FOUND] 'nan' (query '2000pg3'): Uncertainty = 0.012
+  [DATA FOUND] 'nan' (query '2000xh44'): Uncertainty = 0.174
+  [DATA FOUND] 'nan' (query '2003uv11'): Uncertainty = 0.075
+  [DATA FOUND] 'nan' (query '1998wt7'): Uncertainty = 0.232
+Processing target row 850 / 972 (Index 1362)...
+  [DATA FOUND] '(2008 QS11)' (query '2008 QS11'): Uncertainty = 0.012
+  [DATA FOUND] 'nan' (query '2009kc3'): Uncertainty = 0.018
+  [DATA FOUND] '1 Ceres (A801 AA)' (query '1'): Uncertainty = 0.003
+Processing target row 900 / 972 (Index 1434)...
+  [DATA FOUND] 'nan' (query '2000sb1'): Uncertainty = 0.024
+  [DATA FOUND] 'nan' (query '2003sd220'): Uncertainty = 0.042
+  [DATA FOUND] 'nan' (query '2010kx7'): Uncertainty = 0.016
+  [DATA FOUND] 'nan' (query '2003lc5'): Uncertainty = 0.008
+  [DATA FOUND] 'nan' (query '2007cn26'): Uncertainty = 0.150
+  [DATA FOUND] '433 Eros (A898 PA)' (query '433'): Uncertainty = 0.06
+  [DATA FOUND] '(2014 HF177)' (query '2014 HF177'): Uncertainty = 0.055
+Processing target row 950 / 972 (Index 1513)...
+  [DATA FOUND] '2064 Thomsen (1942 RQ)' (query '2064'): Uncertainty = 0.015
+
+--- API Query & Tracking Summary ---
+  * Total Rows Processed: 972
+  * Successfully Resolved: 122
+  * No Data Returned: 850
+  * HTTP Errors: 591
+  * Unhandled Exceptions: 0
+
+Success! Extended dataset saved locally to 'asteroid_data_3.csv'.
+
+
+--- Filtering Complete Records (Explicitly Enumerated Fields) ---
+Original dataset rows: 1302
+Filtered complete subset rows: 266
+
+Success! Saved complete subset to 'asteroid_data_complete.csv'
+(venv) rebeccagray@Rebeccas-MacBook-Air Desktop % 

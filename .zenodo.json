@@ -1,0 +1,24 @@
+{
+  "title": "Asteroid Hapke SSA Spectral Unmixing and Macroporosity Pipeline",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Gray, Aidan",
+      "orcid": "0009-0006-7751-0465"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/aidang116/Asteroids",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "keywords": [
+    "asteroids",
+    "spectrophotometry",
+    "Hapke radiative transfer",
+    "macroporosity",
+    "planetary science"
+  ]
+}

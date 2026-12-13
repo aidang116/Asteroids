@@ -1,0 +1,111 @@
+Bytes,Format,Units,Label,Null_Flag,Explanation
+1-  32,A32,---,Asteroid_Name,,IAU number and name or provisional designation
+34-  43,A10,---,Status,,Quality-control status (Analyzed or Excluded)
+45- 124,A80,---,Exclusion_Reason,None,Reason for exclusion if Status is Excluded
+126- 137,A12,---,Taxonomic_Type,blank,Peer-reviewed Bus-DeMeo or Tholen taxonomic class
+139- 186,A48,---,Density_Source,blank,Provenance of empirical bulk density measurement
+188- 219,A32,---,Library_Used,blank,Endmember spectral library selected for FCLS unmixing
+221- 224,I4,---,N_Valid_Channels,blank,Number of valid spectral channels included in fit
+226- 233,F8.5,---,RMSE_Fit,blank,Root-mean-square residual in Hapke SSA space
+235- 244,F10.4,---,Chi2_Reduced,blank,Reduced chi-squared goodness-of-fit statistic
+246- 255,F10.3,---,AICc,blank,Second-order corrected Akaike Information Criterion
+257- 257,I1,---,Phase_Correction_Applied,blank,"Flag (1=yes, 0=no) indicating phase-reddening correction"
+259- 265,F7.2,K,Subsolar_Temp_K,blank,Standard Thermal Model subsolar equilibrium temperature
+267- 267,I1,---,Thermal_Downweight_Applied,blank,"Flag (1=yes, 0=no) indicating NIR (>1.8 um) thermal downweighting"
+269- 269,I1,---,Albedo_Error_Propagated,blank,"Flag (1=yes, 0=no) indicating p_V uncertainty propagated in MC"
+271- 277,F7.4,um,Band_I_Center_um,blank,Continuum-removed 1 um absorption band minimum wavelength
+279- 285,F7.4,um,Band_II_Center_um,blank,Continuum-removed 2 um absorption band minimum wavelength
+287- 293,F7.4,---,Band_I_Depth,blank,Continuum-removed fractional depth of 1 um band
+295- 301,F7.4,---,Band_II_Depth,blank,Continuum-removed fractional depth of 2 um band
+303- 309,F7.4,---,BAR_Approx,blank,Integrated Band Area Ratio (Band II / Band I)
+311- 318,F8.4,um-1,Space_Weathering_Slope_S,blank,Best-fit exponential continuum slope S
+320- 327,F8.4,um-1,Space_Weathering_Slope_Err,blank,Monte Carlo 1-sigma standard deviation of slope S
+329- 336,F8.4,um-1,Space_Weathering_Slope_P16,blank,Monte Carlo 16th percentile of slope S
+338- 345,F8.4,um-1,Space_Weathering_Slope_P84,blank,Monte Carlo 84th percentile of slope S
+347- 353,F7.4,g/cm3,Grain_Density_gcm3,blank,Mass-weighted harmonic mean mineral grain density
+355- 361,F7.4,g/cm3,Grain_Density_Uncertainty,blank,Monte Carlo 1-sigma standard deviation of grain density
+363- 369,F7.4,g/cm3,Grain_Density_P16,blank,Monte Carlo 16th percentile of grain density
+371- 377,F7.4,g/cm3,Grain_Density_P84,blank,Monte Carlo 84th percentile of grain density
+379- 385,F7.4,g/cm3,Bulk_Density_gcm3,blank,Empirical asteroid bulk density
+387- 393,F7.4,g/cm3,Bulk_Density_Uncertainty,blank,Reported 1-sigma uncertainty on bulk density
+395- 401,F7.4,---,Macroporosity,blank,Derived bulk macroporosity (1 - rho_bulk / rho_grain)
+403- 409,F7.4,---,Macroporosity_Uncertainty,blank,Monte Carlo 1-sigma uncertainty on macroporosity
+411- 417,F7.4,---,Macroporosity_P16,blank,Monte Carlo 16th percentile of macroporosity
+419- 425,F7.4,---,Macroporosity_P84,blank,Monte Carlo 84th percentile of macroporosity
+427- 490,A64,---,Macroporosity_Status,,"Validity flag for derived macroporosity (Valid, Unconstrained if rho_bulk exceeds rho_grain, or Not Calculated for default 2.80 g/cm3 bulk density)"
+492- 498,F7.4,---,Abund_Diopside_HighCa,blank,Best-fit Hapke SSA areal/volume fraction of Diopside_HighCa
+500- 506,F7.4,---,Err_Diopside_HighCa,blank,Monte Carlo 1-sigma uncertainty of Diopside_HighCa fraction
+508- 514,F7.4,---,P16_Diopside_HighCa,blank,Monte Carlo 16th percentile of Diopside_HighCa fraction
+516- 522,F7.4,---,P84_Diopside_HighCa,blank,Monte Carlo 84th percentile of Diopside_HighCa fraction
+524- 530,F7.4,---,Abund_Dolomite_Carbonate,blank,Best-fit Hapke SSA areal/volume fraction of Dolomite_Carbonate
+532- 538,F7.4,---,Err_Dolomite_Carbonate,blank,Monte Carlo 1-sigma uncertainty of Dolomite_Carbonate fraction
+540- 546,F7.4,---,P16_Dolomite_Carbonate,blank,Monte Carlo 16th percentile of Dolomite_Carbonate fraction
+548- 554,F7.4,---,P84_Dolomite_Carbonate,blank,Monte Carlo 84th percentile of Dolomite_Carbonate fraction
+556- 562,F7.4,---,Abund_Magnetite_Fe3O4,blank,Best-fit Hapke SSA areal/volume fraction of Magnetite_Fe3O4
+564- 570,F7.4,---,Err_Magnetite_Fe3O4,blank,Monte Carlo 1-sigma uncertainty of Magnetite_Fe3O4 fraction
+572- 578,F7.4,---,P16_Magnetite_Fe3O4,blank,Monte Carlo 16th percentile of Magnetite_Fe3O4 fraction
+580- 586,F7.4,---,P84_Magnetite_Fe3O4,blank,Monte Carlo 84th percentile of Magnetite_Fe3O4 fraction
+588- 594,F7.4,---,Abund_Plagioclase_Anorthite,blank,Best-fit Hapke SSA areal/volume fraction of Plagioclase_Anorthite
+596- 602,F7.4,---,Err_Plagioclase_Anorthite,blank,Monte Carlo 1-sigma uncertainty of Plagioclase_Anorthite fraction
+604- 610,F7.4,---,P16_Plagioclase_Anorthite,blank,Monte Carlo 16th percentile of Plagioclase_Anorthite fraction
+612- 618,F7.4,---,P84_Plagioclase_Anorthite,blank,Monte Carlo 84th percentile of Plagioclase_Anorthite fraction
+620- 626,F7.4,---,Abund_Clinopyroxene_Augite,blank,Best-fit Hapke SSA areal/volume fraction of Clinopyroxene_Augite
+628- 634,F7.4,---,Err_Clinopyroxene_Augite,blank,Monte Carlo 1-sigma uncertainty of Clinopyroxene_Augite fraction
+636- 642,F7.4,---,P16_Clinopyroxene_Augite,blank,Monte Carlo 16th percentile of Clinopyroxene_Augite fraction
+644- 650,F7.4,---,P84_Clinopyroxene_Augite,blank,Monte Carlo 84th percentile of Clinopyroxene_Augite fraction
+652- 658,F7.4,---,Abund_Olivine_Fo90_Mg,blank,Best-fit Hapke SSA areal/volume fraction of Olivine_Fo90_Mg
+660- 666,F7.4,---,Err_Olivine_Fo90_Mg,blank,Monte Carlo 1-sigma uncertainty of Olivine_Fo90_Mg fraction
+668- 674,F7.4,---,P16_Olivine_Fo90_Mg,blank,Monte Carlo 16th percentile of Olivine_Fo90_Mg fraction
+676- 682,F7.4,---,P84_Olivine_Fo90_Mg,blank,Monte Carlo 84th percentile of Olivine_Fo90_Mg fraction
+684- 690,F7.4,---,Abund_Olivine_Fa50_Fe,blank,Best-fit Hapke SSA areal/volume fraction of Olivine_Fa50_Fe
+692- 698,F7.4,---,Err_Olivine_Fa50_Fe,blank,Monte Carlo 1-sigma uncertainty of Olivine_Fa50_Fe fraction
+700- 706,F7.4,---,P16_Olivine_Fa50_Fe,blank,Monte Carlo 16th percentile of Olivine_Fa50_Fe fraction
+708- 714,F7.4,---,P84_Olivine_Fa50_Fe,blank,Monte Carlo 84th percentile of Olivine_Fa50_Fe fraction
+716- 722,F7.4,---,Abund_Orthopyroxene_En86,blank,Best-fit Hapke SSA areal/volume fraction of Orthopyroxene_En86
+724- 730,F7.4,---,Err_Orthopyroxene_En86,blank,Monte Carlo 1-sigma uncertainty of Orthopyroxene_En86 fraction
+732- 738,F7.4,---,P16_Orthopyroxene_En86,blank,Monte Carlo 16th percentile of Orthopyroxene_En86 fraction
+740- 746,F7.4,---,P84_Orthopyroxene_En86,blank,Monte Carlo 84th percentile of Orthopyroxene_En86 fraction
+748- 754,F7.4,---,Abund_Pigeonite_LowCa,blank,Best-fit Hapke SSA areal/volume fraction of Pigeonite_LowCa
+756- 762,F7.4,---,Err_Pigeonite_LowCa,blank,Monte Carlo 1-sigma uncertainty of Pigeonite_LowCa fraction
+764- 770,F7.4,---,P16_Pigeonite_LowCa,blank,Monte Carlo 16th percentile of Pigeonite_LowCa fraction
+772- 778,F7.4,---,P84_Pigeonite_LowCa,blank,Monte Carlo 84th percentile of Pigeonite_LowCa fraction
+780- 786,F7.4,---,Abund_Mg_Al_Spinel,blank,Best-fit Hapke SSA areal/volume fraction of Mg_Al_Spinel
+788- 794,F7.4,---,Err_Mg_Al_Spinel,blank,Monte Carlo 1-sigma uncertainty of Mg_Al_Spinel fraction
+796- 802,F7.4,---,P16_Mg_Al_Spinel,blank,Monte Carlo 16th percentile of Mg_Al_Spinel fraction
+804- 810,F7.4,---,P84_Mg_Al_Spinel,blank,Monte Carlo 84th percentile of Mg_Al_Spinel fraction
+812- 818,F7.4,---,Abund_Iron Powder,blank,Best-fit Hapke SSA areal/volume fraction of Iron Powder
+820- 826,F7.4,---,Err_Iron Powder,blank,Monte Carlo 1-sigma uncertainty of Iron Powder fraction
+828- 834,F7.4,---,P16_Iron Powder,blank,Monte Carlo 16th percentile of Iron Powder fraction
+836- 842,F7.4,---,P84_Iron Powder,blank,Monte Carlo 84th percentile of Iron Powder fraction
+844- 850,F7.4,---,Abund_Troilite_FeS,blank,Best-fit Hapke SSA areal/volume fraction of Troilite_FeS
+852- 858,F7.4,---,Err_Troilite_FeS,blank,Monte Carlo 1-sigma uncertainty of Troilite_FeS fraction
+860- 866,F7.4,---,P16_Troilite_FeS,blank,Monte Carlo 16th percentile of Troilite_FeS fraction
+868- 874,F7.4,---,P84_Troilite_FeS,blank,Monte Carlo 84th percentile of Troilite_FeS fraction
+876- 882,F7.4,---,Abund_Water_Ice_H2O,blank,Best-fit Hapke SSA areal/volume fraction of Water_Ice_H2O
+884- 890,F7.4,---,Err_Water_Ice_H2O,blank,Monte Carlo 1-sigma uncertainty of Water_Ice_H2O fraction
+892- 898,F7.4,---,P16_Water_Ice_H2O,blank,Monte Carlo 16th percentile of Water_Ice_H2O fraction
+900- 906,F7.4,---,P84_Water_Ice_H2O,blank,Monte Carlo 84th percentile of Water_Ice_H2O fraction
+908- 914,F7.4,---,Abund_Phyllosilicate_Serpentine,blank,Best-fit Hapke SSA areal/volume fraction of Phyllosilicate_Serpentine
+916- 922,F7.4,---,Err_Phyllosilicate_Serpentine,blank,Monte Carlo 1-sigma uncertainty of Phyllosilicate_Serpentine fraction
+924- 930,F7.4,---,P16_Phyllosilicate_Serpentine,blank,Monte Carlo 16th percentile of Phyllosilicate_Serpentine fraction
+932- 938,F7.4,---,P84_Phyllosilicate_Serpentine,blank,Monte Carlo 84th percentile of Phyllosilicate_Serpentine fraction
+940- 946,F7.4,---,Abund_Saponite_Smectite,blank,Best-fit Hapke SSA areal/volume fraction of Saponite_Smectite
+948- 954,F7.4,---,Err_Saponite_Smectite,blank,Monte Carlo 1-sigma uncertainty of Saponite_Smectite fraction
+956- 962,F7.4,---,P16_Saponite_Smectite,blank,Monte Carlo 16th percentile of Saponite_Smectite fraction
+964- 970,F7.4,---,P84_Saponite_Smectite,blank,Monte Carlo 84th percentile of Saponite_Smectite fraction
+972- 978,F7.4,---,Abund_Cronstedtite_FePhyllosilicate,blank,Best-fit Hapke SSA areal/volume fraction of Cronstedtite_FePhyllosilicate
+980- 986,F7.4,---,Err_Cronstedtite_FePhyllosilicate,blank,Monte Carlo 1-sigma uncertainty of Cronstedtite_FePhyllosilicate fraction
+988- 994,F7.4,---,P16_Cronstedtite_FePhyllosilicate,blank,Monte Carlo 16th percentile of Cronstedtite_FePhyllosilicate fraction
+996-1002,F7.4,---,P84_Cronstedtite_FePhyllosilicate,blank,Monte Carlo 84th percentile of Cronstedtite_FePhyllosilicate fraction
+1004-1010,F7.4,---,Abund_Epsomite_Mg_Sulfate,blank,Best-fit Hapke SSA areal/volume fraction of Epsomite_Mg_Sulfate
+1012-1018,F7.4,---,Err_Epsomite_Mg_Sulfate,blank,Monte Carlo 1-sigma uncertainty of Epsomite_Mg_Sulfate fraction
+1020-1026,F7.4,---,P16_Epsomite_Mg_Sulfate,blank,Monte Carlo 16th percentile of Epsomite_Mg_Sulfate fraction
+1028-1034,F7.4,---,P84_Epsomite_Mg_Sulfate,blank,Monte Carlo 84th percentile of Epsomite_Mg_Sulfate fraction
+1036-1042,F7.4,---,Abund_Magnesite_Carbonate,blank,Best-fit Hapke SSA areal/volume fraction of Magnesite_Carbonate
+1044-1050,F7.4,---,Err_Magnesite_Carbonate,blank,Monte Carlo 1-sigma uncertainty of Magnesite_Carbonate fraction
+1052-1058,F7.4,---,P16_Magnesite_Carbonate,blank,Monte Carlo 16th percentile of Magnesite_Carbonate fraction
+1060-1066,F7.4,---,P84_Magnesite_Carbonate,blank,Monte Carlo 84th percentile of Magnesite_Carbonate fraction
+1068-1074,F7.4,---,Abund_Carbonaceous_Matrix,blank,Best-fit Hapke SSA areal/volume fraction of Carbonaceous_Matrix
+1076-1082,F7.4,---,Err_Carbonaceous_Matrix,blank,Monte Carlo 1-sigma uncertainty of Carbonaceous_Matrix fraction
+1084-1090,F7.4,---,P16_Carbonaceous_Matrix,blank,Monte Carlo 16th percentile of Carbonaceous_Matrix fraction
+1092-1098,F7.4,---,P84_Carbonaceous_Matrix,blank,Monte Carlo 84th percentile of Carbonaceous_Matrix fraction

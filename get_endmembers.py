@@ -274,9 +274,12 @@ def run_full_ingestion(root_dir="."):
         print(f"  [SUCCESS RELAB] Loaded '{filename}' -> '{matched_mineral}'")
 
     for csv_name, rows in collected_rows.items():
-        df_out = pd.DataFrame(rows, columns=base_cols)
-        df_out.to_csv(csv_name, index=False, na_rep='')
-        print(f"\nSaved {len(rows)} records to {csv_name}")
+        if rows:
+            df_out = pd.DataFrame(rows, columns=base_cols)
+            df_out.to_csv(csv_name, index=False, na_rep='')
+            print(f"\nSaved {len(rows)} records to {csv_name}")
+        else:
+            print(f"\nRaw spectral archives not found locally; keeping existing {csv_name}.")
 
     print(f"\n--- INGESTION REPORT ---")
     print(f"Successfully processed: {len(found_minerals)} / {len(all_targets)} minerals.")

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or data pipeline, please cite it using the metadata below."
+title: "Asteroid Hapke SSA Spectral Unmixing and Macroporosity Pipeline"
+type: software
+authors:
+  - family-names: "Gray"
+    given-names: "Aidan"
+    orcid: "https://orcid.org/0009-0006-7751-0465"
+doi: "10.5281/zenodo.22895434"
+url: "https://github.com/aidang116/Asteroids"
+repository-code: "https://github.com/aidang116/Asteroids"
+keywords:
+  - asteroids
+  - reflectance spectroscopy
+  - Hapke radiative transfer
+  - mineral unmixing
+  - macroporosity
+  - planetary science
